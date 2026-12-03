@@ -34,17 +34,13 @@ class App {
     // Constructor
     constructor(songs) {
         this.#songs = songs;
-        this.#currentIndex =
-            parseInt(localStorage.getItem("music-player-index")) || 0;
+        this.#currentIndex = parseInt(localStorage.getItem("music-player-index")) || 0;
         this.#currentSong = this.#songs[this.#currentIndex];
         this.#cdThumbAnimate.pause();
-        this.#config =
-            JSON.parse(localStorage.getItem("music-player-config")) || {};
+        this.#config = JSON.parse(localStorage.getItem("music-player-config")) || {};
         this.#isRandom = this.#config.isRandom || false;
         this.#isRepeat = this.#config.isRepeat || false;
-        this.#playedSongRandomIndex = this.#isRandom
-            ? [this.#currentIndex]
-            : [];
+        this.#playedSongRandomIndex = this.#isRandom ? [this.#currentIndex] : [];
     }
 
     // Private static methods
@@ -91,8 +87,7 @@ class App {
     #handeEvents() {
         // Zoom and shrink CD
         document.onscroll = function () {
-            const scrollTop =
-                window.scrollY || document.documentElement.scrollTop;
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const newCdWidth = cdWidth - scrollTop;
             cd.style.width = newCdWidth > 0 ? newCdWidth + "px" : 0;
             cd.style.opacity = newCdWidth / cdWidth;
@@ -137,10 +132,7 @@ class App {
                 ...this.#config,
                 isRandom: this.#isRandom,
             };
-            localStorage.setItem(
-                "music-player-config",
-                JSON.stringify(this.#config),
-            );
+            localStorage.setItem("music-player-config", JSON.stringify(this.#config));
         };
         repeatBtn.onclick = () => {
             if (this.#isRepeat) {
@@ -153,10 +145,7 @@ class App {
                 ...this.#config,
                 isRepeat: this.#isRepeat,
             };
-            localStorage.setItem(
-                "music-player-config",
-                JSON.stringify(this.#config),
-            );
+            localStorage.setItem("music-player-config", JSON.stringify(this.#config));
         };
         // When song loaded metadata
         audio.onloadedmetadata = () => {
@@ -223,10 +212,7 @@ class App {
         if (this.#isRandom) {
             this.#getRandomIndex();
         } else {
-            this.#currentIndex = Math.min(
-                ++this.#currentIndex,
-                this.#songs.length - 1,
-            );
+            this.#currentIndex = Math.min(++this.#currentIndex, this.#songs.length - 1);
         }
         this.#currentSong = this.#songs[this.#currentIndex];
         this.#loadCurrentSong();
@@ -235,15 +221,12 @@ class App {
 
     #getRandomIndex() {
         let newIndex;
-        if (this.#playedSongRandomIndex.length >= this.#songs.length / 2) {
+        if (this.#playedSongRandomIndex.length > this.#songs.length / 2) {
             this.#playedSongRandomIndex.shift();
         }
         do {
             newIndex = Math.floor(Math.random() * this.#songs.length);
-        } while (
-            newIndex === this.#currentIndex ||
-            this.#playedSongRandomIndex.includes(newIndex)
-        );
+        } while (newIndex === this.#currentIndex || this.#playedSongRandomIndex.includes(newIndex));
         this.#playedSongRandomIndex.push(newIndex);
         this.#currentIndex = newIndex;
     }
