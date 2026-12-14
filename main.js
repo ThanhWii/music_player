@@ -212,7 +212,7 @@ class App {
         if (this.#isRandom) {
             this.#getRandomIndex();
         } else {
-            this.#currentIndex = Math.min(++this.#currentIndex, this.#songs.length - 1);
+            this.#currentIndex = this.#currentIndex >= this.#songs.length - 1 ? 0 : ++this.#currentIndex;
         }
         this.#currentSong = this.#songs[this.#currentIndex];
         this.#loadCurrentSong();
